@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jenkins-pvc
+  namespace: venkyscafe
+spec:
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: retainer
+  accessModes:
+    - ReadWriteOnce

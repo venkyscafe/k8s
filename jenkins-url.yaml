@@ -1,0 +1,3 @@
+controller:
+  jenkinsUrl: http://13.203.230.64:8086
+  jenkinsAdminEmail: example@mail.com

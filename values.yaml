@@ -1,0 +1,16 @@
+agent:
+  podName: customPod
+  customJenkinsLabels: demo
+  workingDir: "/var/data/agent"
+  resources:
+    limits:
+      cpu: "1"
+      memory: "2048Mi"
+  volumes:
+    - type: PVC
+      claimName: jenkins-pvc
+      mountPath: /var/data
+      readOnly: false
+# controller:
+#   additionalPlugins:
+#     - docker-workflow:621.va_73f881d9232

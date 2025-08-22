@@ -1,0 +1,8 @@
+spec:
+  containers:
+    - name: maven
+      image: maven
+      command:
+        - sleep
+      args:
+        - infinity

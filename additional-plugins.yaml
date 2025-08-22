@@ -1,0 +1,2 @@
+controller:
+  additionalPlugins: ['pipeline-graph-view', 'job-dsl', 'junit', 'coverage', 'dark-theme', 'docker-workflow:621.va_73f881d9232']

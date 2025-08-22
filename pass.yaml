@@ -1,0 +1,3 @@
+controller:
+  admin:
+    password: 'admins'

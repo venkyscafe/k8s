@@ -1,0 +1,8 @@
+controller:
+  JCasC:
+    configScripts:
+      dark-theme: |
+        appearance:
+          themeManager:
+            disableUserThemes: true
+            theme: "dark"

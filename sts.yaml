@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: venkyscafe
+  namespace: venkyscafe
+spec:
+  selector:
+    matchLabels:
+      app: jenkins2
+  serviceName: venkyscafe
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: jenkins2
+    spec:
+      containers:
+      - name: jenkins2
+        image: v3nkys/my-jenkins2-image:v3
+        ports:
+        - containerPort: 8084
+          name: jenkins
+        - containerPort: 50000
+          name: agent
+        volumeMounts:
+        - name: jenkins-storage
+          mountPath: /var/jenkins_home
+      volumes:
+        - name: jenkins-storage
+          persistentVolumeClaim:
+            claimName: jenkins-pvc
+  # volumeClaimTemplates:
+  # - metadata:
+  #     name: local-storage
+  #   spec:
+  #     accessModes: [ "ReadWriteOnce" ]
+  #     storageClassName: retainer
+  #     resources:
+  #       requests:
+  #         storage: 2Gi

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: shared-maven-repo
+spec:
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: retainer
+  accessModes:
+    - ReadWriteOnce
